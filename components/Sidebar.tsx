@@ -1,4 +1,5 @@
-import { Home, Briefcase, Gift, Award, Users, Search, PlusCircle } from "lucide-react";
+// m1_hack/test/components/Sidebar.tsx
+import { Home, Briefcase, Gift, Award, Users, PlusCircle } from "lucide-react";
 import Link from "next/link";
 
 const navItems = [
@@ -26,10 +27,13 @@ export default function Sidebar() {
         ))}
       </nav>
 
+      {/* UPDATED BUTTON: Links to the Hosting Form */}
       <div className="mt-auto pt-6 border-t border-border space-y-4">
-        <button className="w-full flex items-center gap-2 bg-white text-black font-bold py-3 rounded-xl justify-center hover:bg-gray-200 transition-colors shadow-sm">
-          <PlusCircle size={18} /> List Opportunity
-        </button>
+        <Link href="/hosting/new">
+          <button className="w-full flex items-center gap-2 bg-white text-black font-bold py-3 rounded-xl justify-center hover:bg-gray-200 transition-colors shadow-sm cursor-pointer">
+            <PlusCircle size={18} /> List Opportunity
+          </button>
+        </Link>
       </div>
     </aside>
   );

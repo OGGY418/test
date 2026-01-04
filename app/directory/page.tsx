@@ -1,52 +1,68 @@
-import Image from "next/image";
-import { Search, Trophy } from "lucide-react";
+'use client';
 
-const TALENT = [
-  { rank: 1, name: "Kash Dhanda", handle: "@kashdhanda", earnings: "45,200", won: 12, avatar: "https://earn.superteam.fun/favicon.ico" },
-  { rank: 2, name: "Pratik Dharam", handle: "@pratikd", earnings: "32,100", won: 8, avatar: "https://earn.superteam.fun/favicon.ico" },
-  { rank: 3, name: "Abhishek", handle: "@abhi", earnings: "28,500", won: 15, avatar: "https://earn.superteam.fun/favicon.ico" },
-];
+import { useEffect, useState } from "react";
+import Image from "next/image"; // Now used correctly
+
+interface Talent {
+  avatar: string;
+  username: string;
+  github: string;
+  rank: string;
+  score: number;
+}
 
 export default function DirectoryPage() {
+  const [talents, setTalents] = useState<Talent[]>([]);
+
+  useEffect(() => {
+    const myProfile = localStorage.getItem("user-profile");
+    if (myProfile) {
+      requestAnimationFrame(() => {
+        setTalents([JSON.parse(myProfile) as Talent]);
+      });
+    }
+  }, []);
+
   return (
     <div className="p-8 max-w-6xl mx-auto">
-      <div className="flex flex-col gap-6 mb-12">
-        <h1 className="text-4xl font-black italic uppercase tracking-tighter">Talent Directory</h1>
-        <div className="relative max-w-md">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" size={18} />
-          <input placeholder="Search talent..." className="w-full bg-card border border-border rounded-xl py-3 pl-12 focus:border-accent outline-none" />
-        </div>
-      </div>
-
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <h1 className="text-4xl font-black italic uppercase tracking-tighter mb-12">Verified Talent</h1>
+      
+      <div className="bg-white border border-black/5 rounded-[2.5rem] overflow-hidden shadow-xl">
         <table className="w-full text-left">
-          <thead className="bg-white/5 text-muted text-xs uppercase font-bold tracking-widest">
+          <thead className="bg-gray-50 text-gray-400 text-[10px] uppercase font-black tracking-[0.2em]">
             <tr>
-              <th className="px-6 py-4">Rank</th>
-              <th className="px-6 py-4">Talent</th>
-              <th className="px-6 py-4 text-right">Bounties Won</th>
-              <th className="px-6 py-4 text-right">Total Earnings</th>
+              <th className="px-8 py-5">Talent</th>
+              <th className="px-8 py-5">Rank</th>
+              <th className="px-8 py-5 text-right">Score</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
-            {TALENT.map((user) => (
-              <tr key={user.rank} className="hover:bg-white/[0.02] transition-colors cursor-pointer group">
-                <td className="px-6 py-5 font-bold text-muted">#{user.rank}</td>
-                <td className="px-6 py-5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-accent rounded-full relative overflow-hidden">
-                      <Image src={user.avatar} alt={user.name} fill />
+          <tbody className="divide-y divide-gray-50">
+            {talents.map((user, i) => (
+              <tr key={i} className="hover:bg-gray-50/50 transition-colors">
+                <td className="px-8 py-6">
+                  <div className="flex items-center gap-4">
+                    <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-sm">
+                        <Image 
+                            src={user.avatar} 
+                            alt={user.username} 
+                            fill 
+                            className="object-cover" 
+                            unoptimized 
+                        />
                     </div>
                     <div>
-                      <p className="font-bold text-white group-hover:text-accent transition-colors">{user.name}</p>
-                      <p className="text-muted text-xs">{user.handle}</p>
+                      <p className="font-black uppercase text-sm">{user.username}</p>
+                      <p className="text-gray-400 text-xs font-bold">@{user.github}</p>
                     </div>
                   </div>
                 </td>
-                <td className="px-6 py-5 text-right font-medium">{user.won}</td>
-                <td className="px-6 py-5 text-right">
-                  <p className="font-black text-white">${user.earnings}</p>
-                  <p className="text-[10px] text-accent font-bold uppercase">USDC</p>
+                <td className="px-8 py-6">
+                   <span className="bg-black text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
+                    {user.rank}
+                  </span>
+                </td>
+                <td className="px-8 py-6 text-right font-black text-xl italic tracking-tighter">
+                  {user.score}
                 </td>
               </tr>
             ))}
